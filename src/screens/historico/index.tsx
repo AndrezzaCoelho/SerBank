@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 // Importa a biblioteca de ícones `Ionicons` do Expo para usar ícones pré-definidos.
 
 import { styles } from './style'; // Importe os estilos do arquivo separado
+import { showAlert } from '../../utils/alert';
 // Importa os estilos definidos no arquivo 'style.ts' (ou '.js') para estilizar os componentes.
 
 // Define a interface `HistoricoItem` para tipar os objetos que representam um item no histórico.
@@ -95,13 +96,22 @@ const HistoricoScreen: React.FC = () => {
         {/* Header da tela. */}
         <View style={styles.header}>
           {/* Botão para voltar à tela anterior. */}
-          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()}>
+          <TouchableOpacity style={styles.backButton} onPress={() => navigation.goBack()} accessibilityLabel="Voltar">
             <Ionicons name="chevron-back" size={24} color="#333" />
           </TouchableOpacity>
           {/* Título da tela. */}
           <Text style={styles.headerTitle}>Histórico</Text>
-          {/* Botão para ordenar o histórico (funcionalidade não implementada aqui). */}
-          <TouchableOpacity style={styles.sortButton}>
+          {/* Botão para ordenar o histórico (funcionalidade ainda não implementada). */}
+          <TouchableOpacity
+            style={styles.sortButton}
+            accessibilityLabel="Ordenar histórico"
+            onPress={() =>
+              showAlert(
+                "Em breve",
+                "A ordenação do histórico ainda está em construção e chega numa próxima versão do SerBank."
+              )
+            }
+          >
             <Ionicons name="swap-vertical-outline" size={24} color="#333" />
           </TouchableOpacity>
         </View>
