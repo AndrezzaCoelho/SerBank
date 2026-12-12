@@ -44,7 +44,17 @@ export default function Header() {
         <Text style={{ color: "#F2C94C" }}>Bank</Text>
       </Text>
       <View style={styles.headerIcons}>
-        <FontAwesomeIcon icon={faBell} size={20} style={styles.icon} />
+        <TouchableOpacity
+          onPress={() =>
+            showAlert(
+              "Em breve",
+              "As notificações ainda estão em construção e chegam numa próxima versão do SerBank."
+            )
+          }
+          accessibilityLabel="Notificações"
+        >
+          <FontAwesomeIcon icon={faBell} size={20} style={styles.icon} />
+        </TouchableOpacity>
         <TouchableOpacity onPress={handleLogout}>
           <FontAwesomeIcon icon={faRightFromBracket} size={20} style={styles.icon} />
         </TouchableOpacity>
