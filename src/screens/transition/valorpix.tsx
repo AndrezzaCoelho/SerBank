@@ -1,6 +1,7 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, Alert } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, TextInput } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
+import { showAlert } from "../../utils/alert";
 
 const colors = {
   primary: "#1A535C",
@@ -19,12 +20,12 @@ export default function ValorPix({ navigation }) {
     const numericValue = parseFloat(amount.replace(/\./g, "").replace(",", "."));
     
     if (isNaN(numericValue) || numericValue <= 0) {
-      Alert.alert("Valor inválido", "Por favor, insira um valor maior que zero.");
+      showAlert("Valor inválido", "Por favor, insira um valor maior que zero.");
       return;
     }
     
     if (numericValue > MAX_BALANCE) {
-      Alert.alert("Saldo insuficiente", `Seu saldo disponível é de R$ ${MAX_BALANCE.toFixed(2).replace(".", ",")}.`);
+      showAlert("Saldo insuficiente", `Seu saldo disponível é de R$ ${MAX_BALANCE.toFixed(2).replace(".", ",")}.`);
       return;
     }
     
