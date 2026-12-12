@@ -25,6 +25,7 @@ export const styles = StyleSheet.create({
     bottom: 20, // Ajuste conforme necessário para a elevação
     left: '50%',
     transform: [{ translateX: -30 }], // Metade da largura do botão para centralizar
+    zIndex: 10, // Fica acima das abas, senão o clique cai na aba vizinha
   },
   middleButton: {
     width: 60,
