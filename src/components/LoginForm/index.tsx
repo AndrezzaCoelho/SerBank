@@ -4,7 +4,6 @@ import {
   TextInput,
   Text,
   TouchableOpacity,
-  Alert,
 } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { TextInputMask } from "react-native-masked-text";
@@ -12,6 +11,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useNavigation } from "@react-navigation/native";
 import { styles } from "../../screens/login/style";
 import users from "../users"; // Importa a lista de usuários
+import { showAlert } from "../../utils/alert";
 
 export default function LoginForm() {
   const [cpf, setCpf] = useState("");
@@ -23,15 +23,32 @@ export default function LoginForm() {
 
   const validarLogin = async () => {
     const cpfLimpo = cpf.replace(/\D/g, "");
-    const usuarioEncontrado = users.find(
+
+    // Busca também nos usuários cadastrados pelo app (salvos no
+    // AsyncStorage), não só na lista fixa de exemplos. Antes, quem se
+    // cadastrava nunca conseguia logar.
+    let usuariosCadastrados: any[] = [];
+    try {
+      const salvos = await AsyncStorage.getItem("@users");
+      if (salvos) {
+        usuariosCadastrados = JSON.parse(salvos);
+      }
+    } catch (error) {
+      usuariosCadastrados = [];
+    }
+
+    const todosUsuarios = [...usuariosCadastrados, ...users];
+    const usuarioEncontrado = todosUsuarios.find(
       (user) => user.cpf.replace(/\D/g, "") === cpfLimpo && user.senha === senha
     );
 
     if (usuarioEncontrado) {
+      setErro("");
       await AsyncStorage.setItem("@userLoggedIn", JSON.stringify(usuarioEncontrado));
       navigation.navigate("Home");
     } else {
-      Alert.alert("Erro", "CPF ou senha incorretos.");
+      setErro("CPF ou senha incorretos.");
+      showAlert("Erro", "CPF ou senha incorretos.");
     }
   };
 
