@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, Alert } from "react-native";
+import { View, Text, TextInput, TouchableOpacity } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import users from "../users"; // Importa a lista de usuários
+import { showAlert } from "../../utils/alert";
 
 export default function SignupForm() {
   const navigation = useNavigation();
@@ -17,23 +18,27 @@ export default function SignupForm() {
   // Função de validação
   const handleSignup = async () => {
     if (!name.trim()) {
-      Alert.alert("Erro", "Por favor, insira seu nome completo.");
+      showAlert("Erro", "Por favor, insira seu nome completo.");
       return;
     }
     if (!age.trim() || isNaN(Number(age)) || Number(age) <= 0) {
-      Alert.alert("Erro", "Por favor, insira uma idade válida.");
+      showAlert("Erro", "Por favor, insira uma idade válida.");
       return;
     }
     if (!email.trim() || !email.includes("@")) {
-      Alert.alert("Erro", "Por favor, insira um email válido.");
+      showAlert("Erro", "Por favor, insira um email válido.");
       return;
     }
-    if (!cpf.trim() || cpf.length !== 14) {
-      Alert.alert("Erro", "Por favor, insira um CPF válido.");
+    // O campo de CPF não tem máscara, então validamos pelos 11 dígitos
+    // (antes exigia 14 caracteres com pontuação e rejeitava quem só
+    // digitava os números).
+    const cpfLimpo = cpf.replace(/\D/g, "");
+    if (cpfLimpo.length !== 11) {
+      showAlert("Erro", "Por favor, insira um CPF válido.");
       return;
     }
     if (!password.trim() || password.length < 6) {
-      Alert.alert("Erro", "A senha deve ter pelo menos 6 caracteres.");
+      showAlert("Erro", "A senha deve ter pelo menos 6 caracteres.");
       return;
     }
 
@@ -55,18 +60,29 @@ export default function SignupForm() {
         ? JSON.parse(usuariosExistentes)
         : users;
 
+      const jaExiste = usuariosAtualizados.some(
+        (usuario: any) => usuario.cpf.replace(/\D/g, "") === cpfLimpo
+      );
+      if (jaExiste) {
+        showAlert(
+          "Erro",
+          "Já existe uma conta com este CPF. Faça login para continuar."
+        );
+        return;
+      }
+
       usuariosAtualizados.push(novoUsuario);
 
       await AsyncStorage.setItem("@users", JSON.stringify(usuariosAtualizados));
 
-      Alert.alert("Sucesso", "Conta criada com sucesso!", [
+      showAlert("Sucesso", "Conta criada com sucesso!", [
         {
           text: "OK",
           onPress: () => navigation.navigate("Login"),
         },
       ]);
     } catch (error) {
-      Alert.alert("Erro", "Não foi possível criar a conta. Tente novamente.");
+      showAlert("Erro", "Não foi possível criar a conta. Tente novamente.");
     }
   };
 
