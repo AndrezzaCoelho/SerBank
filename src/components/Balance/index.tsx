@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { View, Text, TouchableOpacity } from "react-native";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
-import { faEyeSlash, faArrowUp, faArrowDown } from "@fortawesome/free-solid-svg-icons";
+import { faEye, faEyeSlash, faArrowUp, faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { styles } from "../../screens/home/style";
@@ -9,6 +9,7 @@ import { styles } from "../../screens/home/style";
 export default function Balance() {
   const navigation = useNavigation<any>(); // Replace 'any' with your navigation type if available
   const [saldo, setSaldo] = useState(0);
+  const [mostrarSaldo, setMostrarSaldo] = useState(true);
 
   useEffect(() => {
     const calcularSaldo = async () => {
@@ -38,10 +39,21 @@ export default function Balance() {
     <View style={styles.balanceContainer}>
       <View style={styles.balanceHeader}>
         <Text style={styles.balanceTitle}>Saldo Disponível</Text>
-        <FontAwesomeIcon icon={faEyeSlash} size={20} style={styles.icon} />
+        <TouchableOpacity
+          onPress={() => setMostrarSaldo(!mostrarSaldo)}
+          accessibilityLabel={mostrarSaldo ? "Ocultar saldo" : "Mostrar saldo"}
+        >
+          <FontAwesomeIcon
+            icon={mostrarSaldo ? faEye : faEyeSlash}
+            size={20}
+            style={styles.icon}
+          />
+        </TouchableOpacity>
       </View>
       <Text style={styles.balanceValue}>
-        {`R$${saldo.toFixed(2).replace(".", ",")}`}
+        {mostrarSaldo
+          ? `R$${saldo.toFixed(2).replace(".", ",")}`
+          : "R$ ••••"}
       </Text>
       <View style={styles.balanceActions}>
         <TouchableOpacity
@@ -53,7 +65,7 @@ export default function Balance() {
         </TouchableOpacity>
         <TouchableOpacity
           style={styles.actionButton}
-          onPress={() => navigation.navigate("Transition")}
+          onPress={() => navigation.navigate("QRCodeScreen")}
         >
           <FontAwesomeIcon icon={faArrowDown} size={15} style={styles.icon} />
           <Text style={styles.actionText}>Receber</Text>
