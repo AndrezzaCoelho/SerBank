@@ -4,13 +4,16 @@ import LogoHeader from "../../components/LogoHeader";
 import FeatureCard from "../../components/FeatureCard/FeatureCard";
 import SignupForm from "../../components/SingupForm/SingupForm";
 import Footer from "../../components/Footer/Footer";
+import BackButton from "../../components/BackButton";
 import { styles } from "./style";
 
 export default function CadastroScreen() {
   return (
     <ScrollView style={styles.container}>
       {/* Cabeçalho */}
-      <View style={{marginTop: 50}}></View>
+      <View style={{marginTop: 40}}>
+        <BackButton fallbackRoute="Login" />
+      </View>
       <LogoHeader
         title="Serviços bancários feitos para a Geração Z"
         subtitle="Comece sua jornada financeira cedo com o SerBank"
