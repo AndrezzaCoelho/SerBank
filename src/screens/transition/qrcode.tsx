@@ -1,6 +1,7 @@
 import React from "react";
 import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
+import BackButton from "../../components/BackButton";
 
 const colors = {
   primary: "#1A535C",
@@ -22,6 +23,9 @@ export default function QRCodeScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
+      <View style={styles.backButtonWrapper}>
+        <BackButton />
+      </View>
       <Text style={styles.title}>Escaneie o QR Code</Text>
       <Image
   source={require("../../../assets/qrcode.png")}
@@ -45,6 +49,11 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
+  },
+  backButtonWrapper: {
+    position: "absolute",
+    top: 50,
+    left: 20,
   },
   title: {
     fontSize: 22,

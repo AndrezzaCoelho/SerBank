@@ -48,6 +48,13 @@ export default function Comprovante({ route, navigation }) {
           <Text style={styles.infoTitle}>Comprovante nº</Text>
           <Text style={styles.infoValue}>{comprovanteId}</Text>
         </View>
+
+        <TouchableOpacity
+          style={styles.finishButton}
+          onPress={() => navigation.navigate("Home")}
+        >
+          <Text style={styles.finishText}>Concluir</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -100,5 +107,18 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 16,
     color: colors.text,
+  },
+  finishButton: {
+    backgroundColor: colors.accent,
+    padding: 16,
+    borderRadius: 8,
+    alignItems: "center",
+    width: "100%",
+    marginTop: 24,
+  },
+  finishText: {
+    color: colors.primary,
+    fontWeight: "bold",
+    fontSize: 16,
   },
 });

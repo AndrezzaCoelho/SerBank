@@ -6,6 +6,7 @@ import {
   TouchableOpacity,
 } from "react-native";
 import Icon from "react-native-vector-icons/MaterialIcons";
+import BackButton from "../../components/BackButton";
 
 const colors = {
   primary: "#1A535C",
@@ -25,6 +26,7 @@ export default function PixScreen({ navigation }) {
   return (
     <View style={styles.background}>
       <View style={styles.container}>
+        <BackButton />
         <Text style={styles.title}>Área Pix</Text>
         <Text style={styles.subtitle}>
           Envie e receba pagamentos a qualquer hora e dia da semana, sem pagar nada por isso.
