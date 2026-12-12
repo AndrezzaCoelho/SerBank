@@ -20,7 +20,7 @@ export default function CadastroScreen() {
       <View style={styles.descriptionContainer}>
         <Text style={styles.title}>Serviços bancários feitos para a Geração Z</Text>
         <Text style={styles.subtitle}>
-          Comece sua jornada financeira cedo com o NexBank
+          Comece sua jornada financeira cedo com o SerBank
         </Text>
       </View>
 

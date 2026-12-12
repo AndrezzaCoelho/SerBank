@@ -27,8 +27,9 @@ export const styles = StyleSheet.create({
     marginVertical: 20,
   },
   image: {
-    width: 480,
-    height: 390,
+    width: "100%",
+    maxWidth: 480,
+    aspectRatio: 480 / 390,
     resizeMode: "contain",
   },
 });
