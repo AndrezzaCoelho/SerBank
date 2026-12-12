@@ -1,16 +1,17 @@
 import React from "react";
-import { View, Text, TouchableOpacity, Alert } from "react-native";
+import { View, Text, TouchableOpacity } from "react-native";
 import { FontAwesomeIcon } from "@fortawesome/react-native-fontawesome";
 import { faBell, faRightFromBracket } from "@fortawesome/free-solid-svg-icons";
 import { useNavigation } from "@react-navigation/native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { styles } from "../../screens/home/style";
+import { showAlert } from "../../utils/alert";
 
 export default function Header() {
   const navigation = useNavigation();
 
   const handleLogout = async () => {
-    Alert.alert(
+    showAlert(
       "Logout",
       "Tem certeza de que deseja sair da sua conta?",
       [
@@ -32,8 +33,7 @@ export default function Header() {
             }
           },
         },
-      ],
-      { cancelable: true }
+      ]
     );
   };
 
